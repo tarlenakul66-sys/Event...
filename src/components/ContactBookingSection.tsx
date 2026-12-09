@@ -16,6 +16,7 @@ import {
   buildWhatsAppEnquiryUrl,
 } from '../config/business';
 import { SERVICES } from '../data/eventsData';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface ContactBookingSectionProps {
   config: BusinessContactConfig;
@@ -81,7 +82,7 @@ export function ContactBookingSection({
       {/* Subtle Local Indian Wedding Stage Background Layer */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
-          src="/src/assets/images/portfolio_wedding_stage_1796735234847.jpg"
+          src={resolveAssetUrl('/src/assets/images/portfolio_wedding_stage_1796735234847.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center opacity-[0.15] saturate-115"

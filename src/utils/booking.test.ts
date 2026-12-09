@@ -17,6 +17,7 @@ import {
   clampVolume,
   midiToFreq,
 } from '../audio/weddingMusicEngine';
+import { resolveAssetUrl } from './assets';
 
 test('services list includes all 9 requested event services', () => {
   assert.equal(SERVICES.length, 9);
@@ -94,4 +95,14 @@ test('wedding music presets default to gentle low volume and valid frequencies',
     assert.ok(preset.chordsMidi.length >= 4);
     assert.ok(preset.melodyPattern.length >= 6);
   }
+});
+
+test('resolveAssetUrl handles relative, subpath, root, and external URLs', () => {
+  assert.equal(resolveAssetUrl('/assets/aistudio/photo.jpg', './'), './assets/aistudio/photo.jpg');
+  assert.equal(resolveAssetUrl('/src/assets/images/img.jpg', './'), './src/assets/images/img.jpg');
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/photo.jpg', '/utkarsh-events/'),
+    '/utkarsh-events/assets/aistudio/photo.jpg'
+  );
+  assert.equal(resolveAssetUrl('https://example.com/a.jpg', './'), 'https://example.com/a.jpg');
 });

@@ -3,6 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import { BusinessContactConfig, buildWhatsAppEnquiryUrl } from '../config/business';
 import { SERVICES, ServiceItem } from '../data/eventsData';
 import { ServiceEmblem } from './ServiceEmblem';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface ServicesSectionProps {
   config: BusinessContactConfig;
@@ -113,7 +114,7 @@ export function ServicesSection({ config }: ServicesSectionProps) {
       {/* Subtle Local Indian Wedding Background Layer */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
-          src="/src/assets/images/portfolio_royal_mandap_1796735236194.jpg"
+          src={resolveAssetUrl('/src/assets/images/portfolio_royal_mandap_1796735236194.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center opacity-[0.16] saturate-125"

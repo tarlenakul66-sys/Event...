@@ -1,5 +1,6 @@
 import { Instagram, MapPin, Sparkles, UserCheck } from 'lucide-react';
 import { BusinessContactConfig } from '../config/business';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface StudioStorySectionProps {
   config: BusinessContactConfig;
@@ -11,7 +12,7 @@ export function StudioStorySection({ config }: StudioStorySectionProps) {
       {/* Subtle Local Indian Wedding Traditional Drapes Background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
-          src="/assets/aistudio/IMG_20261208_185102_b3cda86c.jpg"
+          src={resolveAssetUrl('/assets/aistudio/IMG_20261208_185102_b3cda86c.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center opacity-[0.15] saturate-125"

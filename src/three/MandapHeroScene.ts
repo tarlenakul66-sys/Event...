@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { resolveAssetUrl } from '../utils/assets';
 
 export type HeroLightingMood = 'wedding' | 'sangeet' | 'lotus';
 
@@ -9,8 +10,9 @@ export interface MandapSceneController {
   isSoftwareRenderer: boolean;
 }
 
-const HERO_STAGE_PHOTO_URL =
-  '/assets/aistudio/360_F_1197645570_Zzb5o1mI6XKuBN4EekCV0bwgC2ryzgcE_070f9e10.jpg';
+const HERO_STAGE_PHOTO_URL = resolveAssetUrl(
+  '/assets/aistudio/360_F_1197645570_Zzb5o1mI6XKuBN4EekCV0bwgC2ryzgcE_070f9e10.jpg'
+);
 
 const _dummy = new THREE.Object3D();
 

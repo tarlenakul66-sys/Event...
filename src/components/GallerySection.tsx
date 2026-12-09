@@ -12,6 +12,7 @@ import {
   GalleryItem,
   filterGalleryItems,
 } from '../data/eventsData';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface GallerySectionProps {
   config: BusinessContactConfig;
@@ -76,7 +77,7 @@ export function GallerySection({ config, onRequestContactSetup }: GallerySection
       {/* Subtle Local Indian Wedding Background Layer */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
-          src="/assets/aistudio/IMG_20261208_185133_4dc7ceaf.jpg"
+          src={resolveAssetUrl('/assets/aistudio/IMG_20261208_185133_4dc7ceaf.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center opacity-[0.14] saturate-115"
@@ -150,7 +151,7 @@ export function GallerySection({ config, onRequestContactSetup }: GallerySection
               >
                 {showPhoto ? (
                   <img
-                    src={item.imageUrl}
+                    src={resolveAssetUrl(item.imageUrl!)}
                     alt={`${item.title} — ${item.serviceTag} in ${item.location}`}
                     referrerPolicy="no-referrer"
                     onError={() =>
@@ -221,7 +222,7 @@ export function GallerySection({ config, onRequestContactSetup }: GallerySection
             <div className="relative flex-1 bg-[#12040a] min-h-[260px] lg:min-h-[460px]">
               {activeItem.imageUrl && !brokenImages[activeItem.id] ? (
                 <img
-                  src={activeItem.imageUrl}
+                  src={resolveAssetUrl(activeItem.imageUrl)}
                   alt={activeItem.title}
                   referrerPolicy="no-referrer"
                   className="h-full w-full max-h-[60vh] lg:max-h-[88vh] object-contain"

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { HeroLightingMood, MandapSceneController, mountMandapHeroScene } from '../three/MandapHeroScene';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface HeroCanvas3DProps {
   mood: HeroLightingMood;
 }
 
-const STAGE_PHOTO_SRC =
-  '/assets/aistudio/360_F_1197645570_Zzb5o1mI6XKuBN4EekCV0bwgC2ryzgcE_070f9e10.jpg';
+const STAGE_PHOTO_SRC = resolveAssetUrl(
+  '/assets/aistudio/360_F_1197645570_Zzb5o1mI6XKuBN4EekCV0bwgC2ryzgcE_070f9e10.jpg'
+);
 
 export function HeroCanvas3D({ mood }: HeroCanvas3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
